@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1324" />
+  <title>KINTSUGI TOWER — 3D Moonlit Kyoto Party Showdown</title>
+  <link rel="stylesheet" href="./css/style.css?v=3" />
+</head>
+<body>
+  <main id="portrait-stage" aria-label="Kintsugi Tower 3D Kyoto Party Game">
+    <canvas id="gl-canvas"></canvas>
+    <canvas id="fx-canvas"></canvas>
+
+    <!-- TOP HUD: Mode Toggle, Score & Height, Audio -->
+    <header id="hud-top">
+      <button id="mode-btn" class="hud-pill mode-btn" type="button" aria-label="Switch Game Mode">
+        <span class="mode-dot"></span>
+        <span id="mode-label">VS AI</span>
+      </button>
+
+      <div id="score-pill" class="hud-pill score-pill">
+        <span class="gold-star">✦</span>
+        <span id="score-val">0</span>
+        <span class="pill-sep">·</span>
+        <span id="height-val">12F</span>
+        <span id="streak-tag" class="streak-tag hidden">×2</span>
+      </div>
+
+      <button id="sound-btn" class="hud-pill icon-btn" type="button" aria-label="Toggle Sound" aria-pressed="true">
+        🔊
+      </button>
+    </header>
+
+    <!-- COMPACT TURN & SPECIAL EFFECT STATUS PILL -->
+    <section id="turn-bar" aria-live="polite">
+      <div id="turn-pill" class="turn-pill player">
+        <span class="turn-dot"></span>
+        <span id="turn-text">YOUR TURN · PULL 1 BLOCK</span>
+      </div>
+    </section>
+
+    <!-- REWARD BANNERS & DRAMATIC CALLOUTS -->
+    <div id="reward-layer" aria-live="polite"></div>
+    <div id="callout" class="hidden" aria-live="assertive"></div>
+
+    <!-- SLIM BOTTOM BALANCE METER + ORBIT CONTROLS + CONTEXT COACH -->
+    <footer id="bottom-dock">
+      <div class="meter-row">
+        <button id="rot-left" class="orb-btn" type="button" aria-label="Rotate Left">◀</button>
+
+        <div class="balance-card" aria-label="Tower Balance">
+          <div class="balance-head">
+            <span class="balance-k">BALANCE</span>
+            <span id="balance-state" class="balance-v calm">SERENE</span>
+          </div>
+          <div class="balance-track">
+            <div id="balance-fill" class="balance-fill"></div>
+          </div>
+        </div>
+
+        <button id="rot-right" class="orb-btn" type="button" aria-label="Rotate Right">▶</button>
+      </div>
+
+      <div id="coach-pill" aria-live="polite">
+        <span class="coach-gem"></span>
+        <span id="coach-text">SLIDE ANY LOWER BLOCK OUT · DRAG SKY TO ORBIT</span>
+      </div>
+    </footer>
+
+    <!-- ENDGAME TROPHY PLAQUE -->
+    <section id="result-panel" class="hidden" aria-label="Match Results">
+      <div class="result-card">
+        <div id="result-emblem" class="result-emblem">🏮</div>
+        <h1 id="result-title">VICTORY!</h1>
+        <p id="result-sub">MASTER KITSUNE TOPPLED THE TOWER</p>
+
+        <div class="stat-row">
+          <div class="stat-box">
+            <span class="stat-k">SCORE</span>
+            <strong id="res-score">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-k">HEIGHT</span>
+            <strong id="res-height">12F</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-k">PULLS</span>
+            <strong id="res-pulls">0</strong>
+          </div>
+        </div>
+
+        <button id="replay-btn" type="button">PLAY AGAIN</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/main.js?v=3"></script>
+</body>
+</html>
